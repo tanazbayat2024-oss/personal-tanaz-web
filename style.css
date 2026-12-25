@@ -1,0 +1,1054 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #392d3c;
+    --muted: #827786;
+    --pink: #f4a9c5;
+    --rose: #e986ad;
+    --cream: #fffaf6;
+    --lilac: #e8ddf7;
+    --yellow: #ffe9a8;
+    --mint: #d8eee4;
+    --line: #f0e7eb;
+}
+
+/* تنظیمات اولیه */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* منوی بالای سایت */
+
+.site-header {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fffaf6ef;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #f3e9ee;
+}
+
+.logo {
+    font-family: 'DM Sans', 'Vazirmatn', sans-serif;
+    font-weight: 800;
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+}
+
+.logo span {
+    color: var(--rose);
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    transition: .25s;
+}
+
+.nav-links a:hover,
+.text-link:hover {
+    color: var(--rose);
+}
+
+.nav-cta {
+    background: #fbe5ed;
+    padding: 11px 18px;
+    border-radius: 30px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 24px;
+    color: var(--ink);
+}
+
+
+/* بخش اصلی سایت */
+
+.section {
+    padding: 105px 9%;
+    position: relative;
+}
+
+.hero {
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 30px;
+    padding-top: 65px;
+
+    background:
+        radial-gradient(
+            ellipse at 82% 40%,
+            #fce9ef 0,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 10% 85%,
+            #f0e8fa 0,
+            transparent 30%
+        );
+}
+
+.eyebrow {
+    font-family: 'DM Sans', 'Vazirmatn', sans-serif;
+    letter-spacing: 1.2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #bd7594;
+    display: inline-block;
+}
+
+.sparkle {
+    font-size: 18px;
+    margin-left: 6px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.45;
+    margin: 18px 0 0;
+    font-weight: 900;
+}
+
+.name-highlight {
+    color: #dc83a8;
+    position: relative;
+    white-space: nowrap;
+}
+
+.name-highlight:after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    right: 0;
+    width: 100%;
+    height: 9px;
+    background: #f8d7e4;
+    z-index: -1;
+    border-radius: 20px;
+}
+
+.wave {
+    display: inline-block;
+    transform-origin: 70% 70%;
+    animation: wave 2s infinite;
+    margin-right: 8px;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 2.4vw, 29px);
+    font-weight: 600;
+    margin: 8px 0 15px;
+}
+
+.hero h2 span {
+    color: #b18acb;
+}
+
+.hero-copy > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2.2;
+    max-width: 530px;
+}
+
+
+/* دکمه ها */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 27px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--ink);
+    color: white;
+    box-shadow: 0 9px 22px #392d3c20;
+}
+
+.primary:hover {
+    background: #d77fa3;
+    transform: translateY(-4px);
+    box-shadow: 0 13px 25px #e986ad44;
+}
+
+.text-link {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mini-facts {
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+    margin-top: 43px;
+    color: #877887;
+    font-size: 11px;
+}
+
+
+/* عکس پروفایل و استیکرها */
+
+.hero-art {
+    height: 480px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.photo-frame {
+    width: min(310px, 75%);
+    height: 380px;
+    background: #f4c8d8;
+    padding: 13px;
+    border-radius: 48% 48% 35px 35px;
+    transform: rotate(3deg);
+    box-shadow: 0 25px 65px #b97d9b2b;
+    z-index: 2;
+}
+
+.photo-placeholder {
+    height: 100%;
+    border: 1.5px dashed #d88dab;
+    border-radius: inherit;
+    background: linear-gradient(145deg, #fff1f5, #f8e6f4);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+
+    color: #946d83;
+    padding: 20px;
+}
+
+/* عکس شخصی من */
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
+
+.photo-icon {
+    font-size: 52px;
+}
+
+.photo-placeholder strong {
+    font-size: 14px;
+}
+
+.photo-placeholder small {
+    font-size: 11px;
+}
+
+
+/* دایره های متحرک */
+
+.orbit {
+    position: absolute;
+    border: 1px dashed #e6b9ce;
+    border-radius: 50%;
+    width: 410px;
+    height: 410px;
+    animation: spin 30s linear infinite;
+}
+
+.orbit-two {
+    width: 480px;
+    height: 300px;
+    transform: rotate(-35deg);
+    border-color: #d8c8ed;
+    animation-direction: reverse;
+}
+
+
+/* استیکرهای شناور */
+
+.float-sticker {
+    position: absolute;
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+}
+
+.sticker-star {
+    top: 45px;
+    right: 13%;
+    font-size: 44px;
+    color: #e5ad55;
+}
+
+.sticker-heart {
+    top: 90px;
+    left: 12%;
+    font-size: 54px;
+    color: #e68cac;
+    animation-delay: .7s;
+}
+
+.sticker-note {
+    bottom: 65px;
+    right: 12%;
+    font-size: 48px;
+    color: #a98bc6;
+    animation-delay: 1.2s;
+}
+
+.sticker-flower {
+    bottom: 40px;
+    left: 12%;
+    font-size: 42px;
+    animation-delay: 1.8s;
+}
+
+.hello-note {
+    position: absolute;
+    bottom: 0;
+    left: 3%;
+    z-index: 4;
+    background: white;
+    padding: 13px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #392d3c12;
+    font: 12px/1.8 'DM Sans', 'Vazirmatn';
+    direction: ltr;
+    transform: rotate(-5deg);
+}
+
+.hello-note b {
+    color: #d77fa3;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 23px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: #a99aa8;
+}
+
+.scroll-hint span {
+    margin-right: 8px;
+}
+
+
+/* عنوان بخش ها */
+
+.section-heading {
+    text-align: center;
+    margin: 0 auto 48px;
+    max-width: 600px;
+}
+
+.section-heading h2 {
+    font-size: clamp(26px, 3.5vw, 39px);
+    margin: 10px 0;
+    font-weight: 900;
+}
+
+.section-heading h2 span {
+    color: #d987a9;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+
+/* درباره من */
+
+.about {
+    background: #fff;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 17px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.about-card {
+    border-radius: 24px;
+    padding: 30px;
+    background: #fff8f8;
+    border: 1px solid #f7e9ee;
+}
+
+.big-card {
+    grid-row: span 2;
+    background: linear-gradient(140deg, #fff4f5, #f9f1fb);
+}
+
+.card-emoji {
+    font-size: 34px;
+}
+
+.about-card h3 {
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.about-card p {
+    font-size: 13px;
+    color: #766d78;
+    line-height: 2.2;
+}
+
+.quote-card {
+    background: #f2eafb;
+}
+
+.quote-mark {
+    font: 70px Georgia;
+    color: #b99bd1;
+    line-height: .7;
+}
+
+.quote-card p {
+    font-size: 17px;
+    color: #5e4d68;
+    font-weight: 600;
+}
+
+.quote-card > span:last-child {
+    font-size: 11px;
+    color: #9c80ad;
+}
+
+.fact-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: #fff9e9;
+}
+
+.fact-card > span {
+    font-size: 30px;
+}
+
+.fact-card div {
+    display: grid;
+    gap: 4px;
+}
+
+.fact-card small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.fact-card b {
+    font-size: 14px;
+}
+
+
+/* بخش مهارت ها */
+
+.skills {
+    background: #fffaf6;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.skill-card {
+    padding: 27px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #fff;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px #49334512;
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skill-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.pink {
+    background: #ffe5ee;
+}
+
+.yellow {
+    background: #fff3cb;
+}
+
+.lavender {
+    background: #eee5fa;
+}
+
+.mint {
+    background: #e2f2e9;
+}
+
+.skill-tag {
+    font-size: 10px;
+    background: #faf3f6;
+    color: #a4778e;
+    border-radius: 20px;
+    padding: 7px 12px;
+}
+
+.skill-card h3 {
+    font-size: 18px;
+    margin: 17px 0 7px;
+}
+
+.skill-card p {
+    font-size: 12px;
+    line-height: 2.1;
+    color: var(--muted);
+    min-height: 76px;
+}
+
+.skill-meter {
+    height: 6px;
+    background: #f5edf1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 17px 0 8px;
+}
+
+.skill-meter span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #e9a1bd, #c5a5dc);
+    border-radius: 10px;
+}
+
+.skill-card > small,
+.tiny-note {
+    font-size: 10px;
+    color: #a396a2;
+}
+
+.tiny-note {
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+/* مسیر یادگیری */
+
+.journey {
+    background: #fff;
+}
+
+.timeline {
+    max-width: 650px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline:before {
+    content: "";
+    position: absolute;
+    right: 22px;
+    top: 15px;
+    bottom: 15px;
+    border-right: 2px dashed #e9c5d5;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 22px;
+    position: relative;
+    margin: 0 0 30px;
+}
+
+.timeline-dot {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    background: #fff0f5;
+    border: 1px solid #f2d5e1;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item > div {
+    padding: 3px 0 15px;
+}
+
+.timeline-item small {
+    font-size: 10px;
+    color: #c07d9c;
+}
+
+.timeline-item h3 {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.timeline-item p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 2;
+}
+
+
+/* گالری تصاویر */
+
+.gallery {
+    background: #fbf4f8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.gallery-tile {
+    min-height: 220px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    transition: .3s;
+    border: 1px solid #ffffffaa;
+}
+
+.gallery-tile:hover {
+    transform: rotate(-2deg) translateY(-6px);
+}
+
+.gallery-tile > span {
+    font-size: 52px;
+}
+
+.gallery-tile b {
+    font-size: 15px;
+}
+
+.gallery-tile small {
+    font-size: 10px;
+    color: #827786;
+}
+
+.art-tile {
+    background: #f9dfe9;
+}
+
+.violin-tile {
+    background: #e9e1f6;
+}
+
+.certificate-tile {
+    background: #fff0c8;
+}
+
+
+/* ارتباط با من */
+
+.contact {
+    background: #fff;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.contact-card {
+    max-width: 720px;
+    margin: auto;
+    text-align: center;
+    padding: 55px 30px;
+    border-radius: 32px;
+
+    background:
+        radial-gradient(circle at 10% 20%, #f9dce8, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e9e0f6, transparent 35%),
+        #fff7f6;
+}
+
+.contact-card h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 15px 0;
+}
+
+.contact-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+    margin: 0 auto 25px;
+    max-width: 480px;
+}
+
+.contact-card > small {
+    display: block;
+    font-size: 10px;
+    color: #a396a2;
+    margin-top: 13px;
+}
+
+
+/* پایین سایت */
+
+footer {
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #392d3c;
+    color: #fff;
+    font-size: 11px;
+}
+
+footer .logo {
+    font-size: 14px;
+}
+
+footer .logo span {
+    color: #f4a9c5;
+}
+
+footer > span {
+    color: #d7cbd7;
+}
+
+
+/* افکت نور ماوس */
+
+.cursor-glow {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        #f7dce955,
+        transparent 70%
+    );
+
+    z-index: -1;
+    transform: translate(-50%, -50%);
+}
+
+
+/* انیمیشن ظاهر شدن بخش ها */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* انیمیشن های اصلی */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-16px) rotate(7deg);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wave {
+    0%, 60%, 100% {
+        transform: rotate(0);
+    }
+
+    10%, 30% {
+        transform: rotate(18deg);
+    }
+
+    20%, 40% {
+        transform: rotate(-8deg);
+    }
+}
+
+
+/* انیمیشن متن متغیر */
+
+#changing-word {
+    display: inline-block;
+    transition: opacity .25s, transform .25s;
+}
+
+#changing-word.word-out {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+
+/* تنظیمات تبلت */
+
+@media (max-width: 850px) {
+
+    .section {
+        padding: 80px 7%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .hero-copy > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions,
+    .mini-facts {
+        justify-content: center;
+    }
+
+    .hero-art {
+        height: 430px;
+        grid-row: 1;
+    }
+
+    .hero-copy {
+        grid-row: 2;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+}
+
+
+/* تنظیمات موبایل */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        height: 68px;
+        padding: 0 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        padding: 20px;
+        background: #fffaf6;
+        box-shadow: 0 15px 20px #392d3c10;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        gap: 0;
+        min-height: auto;
+    }
+
+    .hero-art {
+        height: 360px;
+    }
+
+    .photo-frame {
+        height: 300px;
+        width: 245px;
+    }
+
+    .orbit {
+        width: 310px;
+        height: 310px;
+    }
+
+    .orbit-two {
+        width: 350px;
+        height: 240px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .mini-facts {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .about-grid,
+    .skill-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .big-card {
+        grid-row: auto;
+    }
+
+    .gallery-tile {
+        min-height: 180px;
+    }
+
+    .section {
+        padding: 70px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .fact-card {
+        min-height: 95px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    footer > span {
+        order: 3;
+        width: 100%;
+    }
+
+    .hello-note {
+        left: 0;
+    }
+
+    .sticker-heart,
+    .sticker-flower {
+        left: 3%;
+    }
+
+    .sticker-star,
+    .sticker-note {
+        right: 3%;
+    }
+
+}
